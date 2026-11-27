@@ -1,0 +1,114 @@
+{
+ "setup": {
+  "real_instances": 744,
+  "wells": 40,
+  "folds": 5,
+  "target_false_alarms_per_well_day": 1.0,
+  "alarm_on_delay_min": 3
+ },
+ "false_alarms": {
+  "total": 64,
+  "normal_well_days": 169.1,
+  "per_well_day": 0.378,
+  "folds": [
+   {
+    "fold": 0,
+    "threshold": 0.997,
+    "test_wells": 7,
+    "normal_well_days": 49.4,
+    "false_alarms": 0,
+    "per_day": 0.0
+   },
+   {
+    "fold": 1,
+    "threshold": 0.98,
+    "test_wells": 8,
+    "normal_well_days": 18.4,
+    "false_alarms": 27,
+    "per_day": 1.471
+   },
+   {
+    "fold": 2,
+    "threshold": 0.99,
+    "test_wells": 8,
+    "normal_well_days": 31.0,
+    "false_alarms": 36,
+    "per_day": 1.162
+   },
+   {
+    "fold": 3,
+    "threshold": 0.97,
+    "test_wells": 8,
+    "normal_well_days": 33.8,
+    "false_alarms": 0,
+    "per_day": 0.0
+   },
+   {
+    "fold": 4,
+    "threshold": 0.998,
+    "test_wells": 9,
+    "normal_well_days": 36.5,
+    "false_alarms": 1,
+    "per_day": 0.027
+   }
+  ]
+ },
+ "detection_overall": {
+  "instances": 99.0,
+  "detected": 0.485,
+  "median_delay_min": 18.0,
+  "before_steady": 0.619,
+  "median_warning_min": 290.5
+ },
+ "detection_by_event": {
+  "1 Abrupt increase of BSW": {
+   "instances": 4.0,
+   "detected": 0.0,
+   "median_delay_min": NaN,
+   "before_steady": 0.0,
+   "median_warning_min": NaN
+  },
+  "2 Spurious closure of DHSV": {
+   "instances": 20.0,
+   "detected": 1.0,
+   "median_delay_min": 7.0,
+   "before_steady": 1.0,
+   "median_warning_min": 80.5
+  },
+  "5 Rapid productivity loss": {
+   "instances": 8.0,
+   "detected": 0.25,
+   "median_delay_min": 357.0,
+   "before_steady": 0.4,
+   "median_warning_min": 90.5
+  },
+  "6 Quick restriction in PCK": {
+   "instances": 4.0,
+   "detected": 0.0,
+   "median_delay_min": NaN,
+   "before_steady": 0.0,
+   "median_warning_min": NaN
+  },
+  "7 Scaling in PCK": {
+   "instances": 36.0,
+   "detected": 0.417,
+   "median_delay_min": 1214.0,
+   "before_steady": 0.6,
+   "median_warning_min": 402.0
+  },
+  "8 Hydrate in production line": {
+   "instances": 14.0,
+   "detected": 0.786,
+   "median_delay_min": 15.0,
+   "before_steady": 0.917,
+   "median_warning_min": 3127.0
+  },
+  "9 Hydrate in service line": {
+   "instances": 13.0,
+   "detected": 0.0,
+   "median_delay_min": NaN,
+   "before_steady": 0.0,
+   "median_warning_min": NaN
+  }
+ }
+}
