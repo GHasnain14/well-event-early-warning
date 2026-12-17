@@ -51,6 +51,41 @@ The curve shows the price of each extra detection. Allowing about 1 false alarm 
 
 An example on an unseen well. The downhole pressure (PDG) drops to zero long before the event, most likely a sensor fault, and the alarm correctly ignores it. When the DHSV closes (orange line) the score jumps within minutes and the alarm comes on well before the event is labelled fully developed (red line).
 
+## Baselines and an ablation
+
+To see how much the model adds, `src/baselines.py` runs four simpler variants under exactly the same protocol (same folds, same threshold rule, same 3-minute alarm):
+
+- **Rule, largest deviation:** alarm on the biggest deviation of any sensor from the well's own baseline. No learning.
+- **Rule, largest 15-minute change:** the same idea on the change over the last 15 minutes.
+- **Logistic regression** on the same features.
+- **Trees without the baseline features** (an ablation).
+
+Intervals are 95% ranges from resampling the 40 wells (5,000 resamples).
+
+| Method | False alarms per well-day | Events detected |
+|---|---|---|
+| Rule, largest deviation | 0.82 (0.36 to 1.56) | 57% (38 to 79) |
+| Rule, largest 15-minute change | 0.84 (0.20 to 1.82) | 32% (18 to 52) |
+| Logistic regression | 0.43 (0.06 to 1.38) | 27% (15 to 46) |
+| Gradient-boosted trees (main model) | 0.38 (0.00 to 1.12) | 48% (32 to 67) |
+| Trees without baseline features | 0.10 (0.01 to 0.25) | 25% (9 to 46) |
+
+The methods end up at different false-alarm rates, so the fair comparison is detection at the same false-alarm budget, read from a threshold sweep on the pooled unseen-well scores (chosen after the fact, the same for every method):
+
+| False alarms allowed per well-day | Rule, largest deviation | Trees | Trees without baseline | Logistic regression |
+|---|---|---|---|---|
+| 0.38 | 41% | 41% | 15% | 30% |
+| 1.0 | 59% | 62% | 28% | 44% |
+| 2.0 | 79% | 68% | 28% | 60% |
+
+What this shows:
+
+- The well's own baseline carries most of the signal. Without those features the trees detect 28% instead of 62% at 1 false alarm per well-day (95% interval for the difference: 11 to 56 points).
+- The trees do not clearly beat the rule that uses no learning. At 1 per day they detect 62% against 59%, and the 95% interval for that difference runs from 35 points in favour of the rule to 30 in favour of the trees. With 40 wells and 99 events the data cannot separate them.
+- A threshold set on training wells did not carry over to new wells in two of five folds, for the trees and for the rule alike.
+
+Tables are in `results/baselines/`. Run it with `cd src && python baselines.py` after the main pipeline (about 13 minutes on a laptop CPU).
+
 ## Limitations
 
 - Only 40 wells, and some event types have 4 to 14 real instances. The per-event percentages are rough.
