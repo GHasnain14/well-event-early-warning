@@ -1,0 +1,6 @@
+method,fa_per_well_day,fa_ci,detected,det_ci,folds_over_target,max_fold_fa,median_delay_min
+rule_max_z,0.822,0.36 to 1.56,0.566,0.38 to 0.79,2,2.45,5.0
+rule_max_zd15,0.84,0.20 to 1.82,0.323,0.18 to 0.52,2,2.25,14.0
+logreg_full,0.432,0.06 to 1.38,0.273,0.15 to 0.46,1,3.0,17.0
+gbt_full,0.379,0.00 to 1.12,0.485,0.32 to 0.67,2,1.47,18.0
+gbt_no_baseline,0.095,0.01 to 0.25,0.253,0.09 to 0.46,0,0.22,11.0
